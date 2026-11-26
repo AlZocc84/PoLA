@@ -1,5 +1,5 @@
  SUBROUTINE Texture(nP,dMesh,nVol,DiamStep,VMinD,Cumulative_VMinD,UltraV,MicroV,SmallMesoV,LargeMesoV,MacroV,TotPorV,nR,iM1,iM2, &     
-         surf_computation,DistMin,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,RadAV,IndCav,Surf,Accessible,IndSurf,IndCon,Connect)
+         surf_computation,DistMin,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,RadAV,IndCav,Accessible,IndSurf,IndCon,Connect)
 
  IMPLICIT NONE
  INTEGER, PARAMETER :: DP = SELECTED_REAL_KIND(14)
@@ -12,7 +12,6 @@
  REAL(DP), INTENT(OUT) :: UltraS, MicroS, SmallMesoS, LargeMesoS, MacroS
  REAL(DP), DIMENSION(:), INTENT(IN) :: DistMin
  REAL(DP), DIMENSION(:), INTENT(OUT) :: Cumulative_VMinD
- REAL(DP), DIMENSION(:), ALLOCATABLE, INTENT(OUT) :: Surf
  LOGICAL, INTENT(IN) :: Accessible
  INTEGER :: iVol, iP, MinD, iC, iPNew, iX, iY, iZ, lCube
  REAL(DP) :: NAV, v_block, D, Dist_X, Dist_Y, Dist_Z, Rad1, XP, YP, ZP, XP1, YP1, ZP1
@@ -183,9 +182,6 @@
  LargeMesoS = Zero
  MacroS = Zero
  
- Allocate(Surf(nVol))
- Surf = 0.0d0
-
 ! Save the nature of the block, through the vector IndCav(iP)
 ! IndCav , Nature of block
 !   1        filled
@@ -283,26 +279,21 @@
 ! !$OMP END PARALLEL DO
 
 ! !$OMP PARALLEL DO DEFAULT(NONE) &
-! !$OMP SHARED(nP,v_block,IndCav,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,Surf) &
+! !$OMP SHARED(nP,v_block,IndCav,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS) &
 ! !$OMP PRIVATE(iP,iVol) SCHEDULE(STATIC)
  do iP= 1, nP
  ! Compute the surface volume of each classification (UltraMicro, Micro etc.)
  !  And Surf(iVol) is filled
    if(IndCav(iP).eq.4) then
      UltraS = UltraS + v_block    
-     Surf(iVol) = Surf(iVol) + v_block
    elseif(IndCav(iP).eq.5) then
      MicroS = MicroS + v_block    
-     Surf(iVol) = Surf(iVol) + v_block
    elseif(IndCav(iP).eq.6) then
      SmallMesoS = SmallMesoS + v_block    
-     Surf(iVol) = Surf(iVol) + v_block
    elseif(IndCav(iP).eq.7) then
      LargeMesoS = LargeMesoS + v_block    
-     Surf(iVol) = Surf(iVol) + v_block
    elseif(IndCav(iP).eq.8) then
      MacroS = MacroS + v_block    
-     Surf(iVol) = Surf(iVol) + v_block
    end if
  end do
 ! !$OMP END PARALLEL DO

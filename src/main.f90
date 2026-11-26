@@ -14,7 +14,7 @@ program pore_local_analysis
  REAL(DP), PARAMETER :: Zero=0.0d0, One=1.0d0, Two=2.0d0, Three=3.0d0, Four=4.0d0, Six=6.0d0
  REAL(DP), PARAMETER :: UltraMax=7.0d0, MicroMax=20.0d0, SmallMesoMax=35.0d0, LargeMesoMax=50.0d0
  REAL(DP), PARAMETER :: A3_gMol_to_cm3_g = 0.6022d0
- REAL(DP), DIMENSION(:), ALLOCATABLE :: Cumulative_VMinD, VMinD, DistMin, Surf
+ REAL(DP), DIMENSION(:), ALLOCATABLE :: Cumulative_VMinD, VMinD, DistMin 
  REAL(DP), DIMENSION(:,:), ALLOCATABLE:: versors
  REAL(DP) :: UltraV, MicroV, SmallMesoV, LargeMesoV, MacroV, TotPorV 
  REAL(DP) :: UltraS, MicroS, SmallMesoS, LargeMesoS, MacroS
@@ -82,7 +82,7 @@ program pore_local_analysis
 
    END SUBROUTINE Surface                                             
    SUBROUTINE Texture(nP,dMesh,nVol,DiamStep,VMinD,Cumulative_VMinD,UltraV,MicroV,SmallMesoV,LargeMesoV,MacroV,TotPorV,nR,iM1,iM2, &                                   
-     surf_computation,DistMin,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,RadAV,IndCav,Surf,Accessible,IndSurf,IndCon,Connect)
+     surf_computation,DistMin,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,RadAV,IndCav,Accessible,IndSurf,IndCon,Connect)
      INTEGER, PARAMETER :: DP = SELECTED_REAL_KIND(14)
      INTEGER, INTENT(IN) :: nVol, surf_computation, nP, iM1, iM2, Connect
      INTEGER, DIMENSION(:), INTENT(INOUT) :: IndCav, IndCon
@@ -93,7 +93,6 @@ program pore_local_analysis
      REAL(DP), INTENT(OUT) :: UltraS, MicroS, SmallMesoS, LargeMesoS, MacroS
      REAL(DP), DIMENSION(:), INTENT(IN) :: DistMin
      REAL(DP), DIMENSION(:), INTENT(OUT) :: Cumulative_VMinD
-     REAL(DP), DIMENSION(:), ALLOCATABLE, INTENT(OUT) :: Surf
      LOGICAL, INTENT(IN) :: Accessible
    END SUBROUTINE Texture
    SUBROUTINE Output(dMesh,nR,nP,nVol,IndCav,DiamStep,Cumulative_VMinD,VMinD,Accessible, &
@@ -315,7 +314,7 @@ program pore_local_analysis
 
 ! t0 = OMP_GET_WTIME()
  call Texture(nP,dMesh,nVol,DiamStep,VMinD,Cumulative_VMinD,UltraV,MicroV,SmallMesoV,LargeMesoV,MacroV,TotPorV,nR,iM1,iM2,&     
-      surf_computation,DistMin,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,RadAV,IndCav,Surf,Accessible,IndSurf,IndCon,Connect)
+      surf_computation,DistMin,UltraS,MicroS,SmallMesoS,LargeMesoS,MacroS,RadAV,IndCav,Accessible,IndSurf,IndCon,Connect)
 ! t1 = OMP_GET_WTIME()
 ! write(6,'("Time of texture: ",f12.6)') t1-t0
 
