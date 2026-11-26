@@ -207,7 +207,7 @@
 
 ! WARNING if two different radius are used
  if(RadAV.ne.RadS) write(6,'("WARNING: the radius for Surface analysis (",f12.6," A) &
-                                       is differnt from the radius for Accessible volume analysis (",f12.6," A)")') RadS, RadAV 
+                                       is different from the radius for Accessible volume analysis (",f12.6," A)")') RadS, RadAV 
  !check that if Accessible is True, Connectivity IS NOT 1 (total)
  if (.not.Accessible) then
     if (Connect.eq.2) then
