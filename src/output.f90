@@ -52,8 +52,8 @@
      YCub = INT(MOD(iC,iM2)/nR(1)) + 1
      XCub = MOD(MOD(iC,iM2),nR(1)) + 1
      XX = dMesh*(XCub - 0.5)
-     YY = dMesh*((YCub + 1) - 0.5)
-     ZZ = dMesh*((ZCub + 1) - 0.5)
+     YY = dMesh*(YCub - 0.5)
+     ZZ = dMesh*(ZCub - 0.5)
      if(IndCav(iP).eq.1) write(1,'("MATERIAL",3f12.6)')XX,YY,ZZ
      if(IndCav(iP).eq.2) write(1,'("EXCLUDED",3f12.6)')XX,YY,ZZ
      if(IndCav(iP).eq.3) write(1,'("NOTACC",3f12.6)')XX,YY,ZZ
@@ -92,8 +92,8 @@
      YCub = INT(MOD(iC,iM2)/nR(1)) + 1
      XCub = MOD(MOD(iC,iM2),nR(1)) + 1
      XX = dMesh*(XCub - 0.5)
-     YY = dMesh*((YCub + 1) - 0.5)
-     ZZ = dMesh*((ZCub + 1) - 0.5)
+     YY = dMesh*(YCub - 0.5)
+     ZZ = dMesh*(ZCub - 0.5)
      if(IndCav(iP).eq.1) write(1,'("MATERIAL",3f12.6)')XX,YY,ZZ
      if(IndCav(iP).eq.2) write(1,'("MATERIAL",3f12.6)')XX,YY,ZZ
      if(IndCav(iP).eq.3) write(1,'("NOTACC",3f12.6)')XX,YY,ZZ
@@ -145,8 +145,8 @@
      YCub = INT(MOD(iC,iM2)/nR(1)) + 1
      XCub = MOD(MOD(iC,iM2),nR(1)) + 1
      XX = dMesh*(XCub - 0.5)
-     YY = dMesh*((YCub + 1) - 0.5)
-     ZZ = dMesh*((ZCub + 1) - 0.5)
+     YY = dMesh*(YCub - 0.5)
+     ZZ = dMesh*(ZCub - 0.5)
      if(IndCav(iP).eq.1) then
         write(1,'("MATERIAL",3f12.6)')XX,YY,ZZ
      elseif(IndCav(iP).eq.2) then

@@ -228,8 +228,8 @@ subroutine Connectivity(IndCon,nR,dMesh,nP)
      YCub = INT(MOD(iC,iM2)/nR(1)) + 1
      XCub = MOD(MOD(iC,iM2),nR(1)) + 1
      XX = dMesh*(XCub - 0.5)
-     YY = dMesh*((YCub + 1) - 0.5)
-     ZZ = dMesh*((ZCub + 1) - 0.5)
+     YY = dMesh*(YCub - 0.5)
+     ZZ = dMesh*(ZCub - 0.5)
 
      if(IndCon(iP).eq.(-1)) then
        write(3,'("SM",3f12.6)')XX,YY,ZZ   ! SM is the name assigned to the filled blocks (the Solid Material)
