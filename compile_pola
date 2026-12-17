@@ -1,5 +1,6 @@
 #
 cd src
+rm *.o
 for file in *f90; do
   #gfortran -c -pg -O2 -fopenmp -Wunused $file
   gfortran -g -fopenmp -Wunused -fdebug-aux-vars -fbounds-check -ffpe-trap=invalid,zero,overflow,underflow -c $file
